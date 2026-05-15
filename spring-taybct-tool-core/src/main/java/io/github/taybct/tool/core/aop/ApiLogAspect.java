@@ -2,9 +2,13 @@ package io.github.taybct.tool.core.aop;
 
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson2.filter.PropertyFilter;
 import io.github.taybct.tool.core.annotation.ApiLog;
 import io.github.taybct.tool.core.bean.ILoginUser;
 import io.github.taybct.tool.core.bean.ISecurityUtil;
+import io.github.taybct.tool.core.constant.AppConstants;
+import io.github.taybct.tool.core.constant.CacheConstants;
+import io.github.taybct.tool.core.constant.ISysParamsObtainService;
 import io.github.taybct.tool.core.enums.OperateStatus;
 import io.github.taybct.tool.core.message.IMessageSendService;
 import io.github.taybct.tool.core.message.MessageProperties;
@@ -12,6 +16,12 @@ import io.github.taybct.tool.core.message.apilog.ApiLogDTO;
 import io.github.taybct.tool.core.util.AOPUtil;
 import io.github.taybct.tool.core.util.ServletUtil;
 import jakarta.annotation.Resource;
+import jakarta.servlet.ServletContext;
+import jakarta.servlet.ServletInputStream;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.Part;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
@@ -25,10 +35,20 @@ import org.aspectj.lang.reflect.MethodSignature;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.scheduling.annotation.Async;
+import org.springframework.ui.Model;
+import org.springframework.ui.ModelMap;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.multipart.MultipartHttpServletRequest;
 
+import java.io.File;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 /**
  * 操作日志记录处理
@@ -46,11 +66,35 @@ public class ApiLogAspect {
 
     final MessageProperties messageProperties;
 
+    final ISysParamsObtainService sysParamsObtainService;
+
     @Value("${spring.application.name}")
     private String module;
 
     @Resource
     private ISecurityUtil securityUtil;
+
+    /**
+     * 忽略保存的参数类型
+     */
+    private static final Class<?>[] IGNORE_PROPERTIES_TYPE = {
+            MultipartFile.class
+            , MultipartFile[].class
+            , File.class
+            , File[].class
+            , InputStream.class
+            , OutputStream.class
+            , ServletInputStream.class
+            , Part.class
+            , HttpServletRequest.class
+            , HttpServletResponse.class
+            , ServletContext.class
+            , HttpSession.class
+            , Model.class
+            , ModelMap.class
+            , BindingResult.class
+            , MultipartHttpServletRequest.class
+    };
 
     /**
      * 配置织入点
@@ -108,10 +152,15 @@ public class ApiLogAspect {
                 // 请求 的 url
                 apiLog.setUrl(ServletUtil.getRequest().getRequestURL().toString());
 
+                // 参数类型过滤器
+                PropertyFilter filter = (object, name, value)
+                        -> Stream.of(IGNORE_PROPERTIES_TYPE, controllerLog.ignoreSavePropertiesType()).flatMap(Arrays::stream)
+                        .noneMatch(clazz -> clazz.isAssignableFrom(value.getClass()));
+
                 if (controllerLog.isSaveRequestData()) {
                     // 获取参数
                     JSONObject paraMap = AOPUtil.getParams(point);
-                    apiLog.setParams(paraMap.toJSONString());
+                    apiLog.setParams(JSON.toJSONString(paraMap, filter));
                 }
                 // 状态码
                 apiLog.setCode(OperateStatus.SUCCESS.code());
@@ -119,7 +168,7 @@ public class ApiLogAspect {
                 if (controllerLog.isSaveResultData()) {
                     if (e == null) {
                         // 返回参数
-                        apiLog.setResult(JSON.toJSONString(result));
+                        apiLog.setResult(JSON.toJSONString(result, filter));
                     }
                 }
                 if (e != null) {
@@ -128,9 +177,10 @@ public class ApiLogAspect {
                     apiLog.setResult(StringUtils.substring(e.getMessage(), 0, 2000));
                 }
 
-                String username = "anonymous";
-                String client = "anonymous";
-                String tenantId = "anonymous";
+                String username = AppConstants.ANONYMOUS;
+                String client = AppConstants.ANONYMOUS;
+                String tenantId = sysParamsObtainService.get(CacheConstants.Params.TENANT_ID, AppConstants.ANONYMOUS);
+
                 if (securityUtil != null) {
                     // 获取当前的用户
                     try {

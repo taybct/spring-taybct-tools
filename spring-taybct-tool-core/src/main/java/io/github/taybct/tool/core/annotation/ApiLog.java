@@ -41,4 +41,9 @@ public @interface ApiLog {
      * 是否保存返回结果
      */
     boolean isSaveResultData() default true;
+
+    /**
+     * 忽略保存的参数类型
+     */
+    Class<?>[] ignoreSavePropertiesType() default {};
 }

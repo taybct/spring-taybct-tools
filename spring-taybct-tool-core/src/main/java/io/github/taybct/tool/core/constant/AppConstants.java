@@ -38,4 +38,9 @@ public interface AppConstants {
      * API 默认版本号
      */
     int DEFAULT_API_VERSION = 1;
+
+    /**
+     * 匿名用户
+     */
+    String ANONYMOUS = "anonymous";
 }
