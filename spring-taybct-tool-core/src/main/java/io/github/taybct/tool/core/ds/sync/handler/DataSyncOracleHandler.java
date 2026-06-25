@@ -152,6 +152,7 @@ public class DataSyncOracleHandler implements IDataSyncHandler {
                                 }
                                 if (val.endsWith("\\")) {
                                     val = val.substring(0, val.length() - 1);
+                                    val += "\\\\";
                                 }
                                 val = String.format("'%s'", val);
                             }
