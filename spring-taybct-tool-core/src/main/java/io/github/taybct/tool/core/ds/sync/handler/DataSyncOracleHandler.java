@@ -150,8 +150,8 @@ public class DataSyncOracleHandler implements IDataSyncHandler {
                                 if (val.contains("'")) {
                                     val = val.replaceAll("'", "''");
                                 }
-                                if (val.contains("\\")) {
-                                    val = val.replaceAll("\\\\", "\\\\\\\\");
+                                if (val.endsWith("\\")) {
+                                    val = val.substring(0, val.length() - 1);
                                 }
                                 val = String.format("'%s'", val);
                             }
