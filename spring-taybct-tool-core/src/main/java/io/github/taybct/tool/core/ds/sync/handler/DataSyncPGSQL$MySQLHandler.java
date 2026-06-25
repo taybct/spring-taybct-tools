@@ -149,6 +149,9 @@ public class DataSyncPGSQL$MySQLHandler implements IDataSyncHandler {
                             if (val.contains("'")) {
                                 val = val.replaceAll("'", "''");
                             }
+                            if (val.contains("\\")) {
+                                val = val.replaceAll("\\\\", "\\\\\\\\");
+                            }
                             val = "'" + val + "'";
                         }
                         values.append(val);
