@@ -107,7 +107,11 @@ public class BeanUtil extends cn.hutool.core.bean.BeanUtil {
             stream = stream.filter(field -> !ModifierUtil.isStatic(field));
         }
         fields.addAll(stream
-                .peek(field-> field.setAccessible(true))
+                .peek(field-> {
+                    if (!ModifierUtil.isStatic(field)){
+                        field.setAccessible(true);
+                    }
+                })
                 .toList());
         if (type.getSuperclass() != null) {
             getAllFields(fields, type.getSuperclass(), excludeStaticField);
