@@ -55,7 +55,9 @@ public class SyncToMongoHandler<PK extends Serializable, T extends SyncToAnywher
             Field[] fields = clazz.getDeclaredFields();
             for (Field field : fields) {
                 if (!Modifier.isStatic(field.getModifiers())) {
-                    field.setAccessible(true);
+                    if (!field.trySetAccessible()){
+                        continue;
+                    }
                     if (field.isAnnotationPresent(Id.class)) {
                         return field.getName();
                     }
@@ -82,7 +84,9 @@ public class SyncToMongoHandler<PK extends Serializable, T extends SyncToAnywher
                 Field[] fields = clazz.getDeclaredFields();
                 for (Field field : fields) {
                     if (!Modifier.isStatic(field.getModifiers())) {
-                        field.setAccessible(true);
+                        if (!field.trySetAccessible()){
+                            continue;
+                        }
                         try {
                             Object fieldValue = field.get(dto);
                             if (ObjectUtil.isNotEmpty(fieldValue)) {

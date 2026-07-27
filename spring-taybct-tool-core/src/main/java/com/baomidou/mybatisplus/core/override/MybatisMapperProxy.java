@@ -71,7 +71,7 @@ public class MybatisMapperProxy<T> implements InvocationHandler, Serializable {
             // JDK 1.8
             try {
                 lookup = MethodHandles.Lookup.class.getDeclaredConstructor(Class.class, int.class);
-                lookup.setAccessible(true);
+                lookup.trySetAccessible();
             } catch (NoSuchMethodException e) {
                 throw new IllegalStateException(
                         "There is neither 'privateLookupIn(Class, Lookup)' nor 'Lookup(Class, int)' method in java.lang.invoke.MethodHandles.",

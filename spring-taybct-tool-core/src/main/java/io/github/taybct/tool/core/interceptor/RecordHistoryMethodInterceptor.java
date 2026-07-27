@@ -21,6 +21,7 @@ import org.springframework.core.DefaultParameterNameDiscoverer;
 import java.io.Serializable;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.time.LocalDateTime;
 import java.util.*;
 
@@ -76,7 +77,13 @@ public class RecordHistoryMethodInterceptor implements MethodInterceptor {
         for (boolean foundId = false; !foundId && clazz != Object.class; clazz = clazz.getSuperclass()) {
             Field[] fields = clazz.getDeclaredFields();
             for (Field field : fields) {
-                field.setAccessible(true);
+                if (Modifier.isStatic(field.getModifiers())) {
+                    // 如果是静态字段，就不管
+                    continue;
+                }
+                if (!field.trySetAccessible()){
+                    continue;
+                }
                 if (field.isAnnotationPresent(TableId.class)) {
                     primaryKey = field.getName();
                     foundId = true;
@@ -117,7 +124,9 @@ public class RecordHistoryMethodInterceptor implements MethodInterceptor {
                     if (field == null) {
                         throw new NoSuchFieldException("没有找到对应的主键：[" + finalPrimaryKey + "]");
                     }
-                    field.setAccessible(true);
+                    if (!field.trySetAccessible()){
+                        return;
+                    }
                     primaryKeyValue = field.get(a).toString();
                 } catch (NoSuchFieldException | IllegalAccessException e) {
                     throw new RuntimeException(e);

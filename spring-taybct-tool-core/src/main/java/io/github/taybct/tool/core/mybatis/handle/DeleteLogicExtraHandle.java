@@ -126,7 +126,9 @@ public class DeleteLogicExtraHandle implements MyBatisExtraParamsHandle {
                         // 如果是静态字段，就不管
                         continue;
                     }
-                    field.setAccessible(true);
+                    if (!field.trySetAccessible()){
+                        continue;
+                    }
                     if (field.isAnnotationPresent(TableFieldDefault.class)) {
                         Object fieldValue = MyBatisUtil.getDefaultValue(null, field, ms);
                         // 这里拿到默认值后，把值设置进去
@@ -151,7 +153,9 @@ public class DeleteLogicExtraHandle implements MyBatisExtraParamsHandle {
                 // 直接增强sql
                 //通过反射修改sql语句
                 Field field = boundSql.getClass().getDeclaredField("sql");
-                field.setAccessible(true);
+                if (!field.trySetAccessible()){
+                    return;
+                }
                 field.set(boundSql, mSql);
                 log.trace("增强后的SQL：{}", mSql); // 打印：增强后的SQL
             }

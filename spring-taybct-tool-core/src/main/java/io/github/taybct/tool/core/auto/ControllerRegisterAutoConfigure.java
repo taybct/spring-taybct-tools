@@ -53,7 +53,9 @@ public class ControllerRegisterAutoConfigure implements ApplicationRunner {
         }
         log.debug("注册 Controller 开始");
         Field field = RequestMappingHandlerMapping.class.getDeclaredField("config");
-        field.setAccessible(true);
+        if (!field.trySetAccessible()){
+            return;
+        }
         RequestMappingInfo.BuilderConfiguration configuration = (RequestMappingInfo.BuilderConfiguration) field.get(requestMappingHandlerMapping);
         controllerRegisterConfigure.getRegisterControllerSet().forEach(controllerClass -> {
             RequestMapping classRequestMapping = AnnotatedElementUtils.findMergedAnnotation(controllerClass, RequestMapping.class);

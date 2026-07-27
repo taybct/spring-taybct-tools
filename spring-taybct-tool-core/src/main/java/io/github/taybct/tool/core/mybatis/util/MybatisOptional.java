@@ -452,7 +452,7 @@ public class MybatisOptional<T> {
         // 2. 反射读取
         try {
             Method method = func.getClass().getDeclaredMethod("writeReplace");
-            method.setAccessible(true);
+            method.trySetAccessible();
             return new ReflectLambdaMeta((SerializedLambda) method.invoke(func), func.getClass().getClassLoader());
         } catch (Throwable e) {
             // 3. 反射失败使用序列化的方式读取
@@ -531,7 +531,9 @@ public class MybatisOptional<T> {
                 }
                 String key = withTableName ? tableName + Constants.UNDERSCORE + fieldName : fieldName;
                 if (!Modifier.isStatic(field.getModifiers())) {
-                    field.setAccessible(true);
+                    if (!field.trySetAccessible()){
+                        continue;
+                    }
                     if (field.isAnnotationPresent(TableField.class) || field.isAnnotationPresent(TableId.class)) {
                         columns.add(key);
                     }

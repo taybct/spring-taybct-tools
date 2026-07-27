@@ -298,7 +298,9 @@ public class MyBatisUtil {
                 Field[] fields = clazz.getDeclaredFields();
                 for (Field field : fields) {
                     if (!Modifier.isStatic(field.getModifiers())) {
-                        field.setAccessible(true);
+                        if (!field.trySetAccessible()){
+                            continue;
+                        }
                         try {
                             Object fieldValue = field.get(entity);
                             if (field.isAnnotationPresent(TableFieldDefault.class) && ObjectUtil.isEmpty(fieldValue)) {
@@ -497,7 +499,9 @@ public class MyBatisUtil {
                         } catch (Exception e) {
                             log.trace(e.getMessage(), e);
                         }
-                        field.setAccessible(true);
+                        if (!field.trySetAccessible()){
+                            continue;
+                        }
                         try {
                             if (fieldValue == null) {
                                 fieldValue = field.get(params);

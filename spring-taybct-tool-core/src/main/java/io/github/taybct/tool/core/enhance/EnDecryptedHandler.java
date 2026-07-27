@@ -273,7 +273,9 @@ public class EnDecryptedHandler implements IMethodEnhanceHandler {
             } catch (Exception e) {
                 log.trace(e.getMessage(), e);
             }
-            field.setAccessible(true);
+            if (!field.trySetAccessible()){
+                continue;
+            }
             try {
                 if (fieldValue == null) {
                     fieldValue = field.get(entity);

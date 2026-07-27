@@ -55,7 +55,9 @@ public class DBFieldUtil {
             }
             String key = tableName + EasyPOIConstant.TABLE_FIELD_PARTITION + fieldName;
             if (!Modifier.isStatic(field.getModifiers())) {
-                field.setAccessible(true);
+                if (!field.trySetAccessible()){
+                    continue;
+                }
                 Object fieldValue = field.get(temp);
                 if (field.isAnnotationPresent(ExcelIgnore.class)) {
                     continue;

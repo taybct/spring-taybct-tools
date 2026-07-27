@@ -21,6 +21,7 @@ import feign.codec.Encoder;
 import feign.codec.ErrorDecoder;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -250,7 +251,13 @@ public abstract class BaseBuilder<B extends BaseBuilder<B, T>, T> implements Clo
             B clone = (B) thisB.clone();
 
             getFieldsToEnrich().forEach(field -> {
-                field.setAccessible(true);
+                if (Modifier.isStatic(field.getModifiers())) {
+                    // 如果是静态字段，就不管
+                    return;
+                }
+                if (!field.trySetAccessible()){
+                    return;
+                }
                 try {
                     final Object originalValue = field.get(clone);
                     final Object enriched;

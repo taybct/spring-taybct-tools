@@ -109,7 +109,7 @@ public class BeanUtil extends cn.hutool.core.bean.BeanUtil {
         fields.addAll(stream
                 .peek(field-> {
                     if (!ModifierUtil.isStatic(field)){
-                        field.setAccessible(true);
+                        field.trySetAccessible();
                     }
                 })
                 .toList());

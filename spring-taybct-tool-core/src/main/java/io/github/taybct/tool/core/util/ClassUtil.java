@@ -111,7 +111,7 @@ public class ClassUtil extends org.springframework.util.ClassUtils {
     public static <E> E createInstance(Class<E> clazz){
         try {
             var cons = clazz.getDeclaredConstructor();
-            cons.setAccessible(true);
+            cons.trySetAccessible();
             return cons.newInstance();
         } catch (ReflectiveOperationException e) {
             // JDK 21 可以统一捕获反射异常

@@ -132,7 +132,9 @@ public class UniqueDeleteLogicExtraHandle implements MyBatisExtraParamsHandle {
                 // 直接增强sql
                 //通过反射修改sql语句
                 Field field = boundSql.getClass().getDeclaredField("sql");
-                field.setAccessible(true);
+                if (!field.trySetAccessible()){
+                    return;
+                }
                 field.set(boundSql, mSql);
                 log.trace("增强后的SQL：{}", mSql); // 打印：增强后的SQL
             }

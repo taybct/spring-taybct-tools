@@ -7,6 +7,7 @@ import org.springframework.data.elasticsearch.annotations.FieldType;
 import org.springframework.util.Assert;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.util.Map;
 
 /**
@@ -32,7 +33,13 @@ public interface IESQueryConditions<T> {
         for (; clazz != Object.class; clazz = clazz.getSuperclass()) {
             Field[] fields = clazz.getDeclaredFields();
             for (Field field : fields) {
-                field.setAccessible(true);
+                if (Modifier.isStatic(field.getModifiers())) {
+                    // 如果是静态字段，就不管
+                    continue;
+                }
+                if (!field.trySetAccessible()){
+                    continue;
+                }
                 if (field.isAnnotationPresent(org.springframework.data.elasticsearch.annotations.Field.class)
                         || field.isAnnotationPresent(org.springframework.data.annotation.Id.class)) {
                     try {

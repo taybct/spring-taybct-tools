@@ -67,7 +67,9 @@ public class CollectionSortUtil {
         if (null == field) {
             return source;
         }
-        field.setAccessible(true);
+        if (!field.trySetAccessible()){
+            return source;
+        }
         try {
             source.sort(comparingAny(t -> {
                 try {
