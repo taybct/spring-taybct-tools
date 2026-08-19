@@ -1,5 +1,6 @@
 package io.github.taybct.tool.core.util;
 
+import cn.hutool.core.convert.Convert;
 import cn.hutool.core.io.IoUtil;
 import cn.hutool.core.util.ArrayUtil;
 import cn.hutool.core.util.CharsetUtil;
@@ -242,7 +243,7 @@ public class HttpClientUtil {
                     // 创建参数列表
                     if (param != null) {
                         List<NameValuePair> paramList = new ArrayList<>();
-                        param.forEach((key, value) -> paramList.add(new BasicNameValuePair(key, (String) value)));
+                        param.forEach((key, value) -> paramList.add(new BasicNameValuePair(key, Convert.toStr(value, null))));
                         // 模拟表单
                         UrlEncodedFormEntity entity = new UrlEncodedFormEntity(paramList, StandardCharsets.UTF_8);
                         httpPost.setEntity(entity);
