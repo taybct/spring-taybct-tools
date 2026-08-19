@@ -1,6 +1,7 @@
 package io.github.taybct.tool.file.config;
 
 import io.github.taybct.tool.core.constant.PropertiesPrefixConstants;
+import io.github.taybct.tool.file.enums.FileCompressionOption;
 import io.github.taybct.tool.file.service.IFileService;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -40,5 +41,17 @@ public class FileConfig {
      * 文件类型配置
      */
     private Map<String, String> fileContentType = new HashMap<>();
+    /**
+     * 文件压缩选项
+     */
+    private FileCompressionOption zipOption = FileCompressionOption.NONE;
+    /**
+     * 如果文件大小超过此值则进行压缩
+     */
+    private Long zipMinSize = 1024 * 1024L;
+    /**
+     * 文件压缩临时路径
+     */
+    private String zipTempPath = "temp/uploadPath/zip";
 
 }

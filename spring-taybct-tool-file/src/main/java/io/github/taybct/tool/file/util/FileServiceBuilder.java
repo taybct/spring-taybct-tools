@@ -1,13 +1,21 @@
 package io.github.taybct.tool.file.util;
 
 import cn.hutool.core.convert.Convert;
+import cn.hutool.core.img.ImgUtil;
+import cn.hutool.core.io.FileUtil;
+import cn.hutool.core.io.IORuntimeException;
 import cn.hutool.core.io.IoUtil;
 import io.github.taybct.tool.core.util.SpringUtil;
 import io.github.taybct.tool.file.config.FileConfig;
 import io.github.taybct.tool.file.dto.MultipartFileDto;
+import io.github.taybct.tool.file.enums.FileCompressionOption;
 import io.github.taybct.tool.file.enums.FileManageType;
 import io.github.taybct.tool.file.exception.FileUploadException;
 import io.github.taybct.tool.file.service.IFileService;
+import io.github.taybct.tool.file.util.pdf.CompressionOptions;
+import io.github.taybct.tool.file.util.pdf.PdfCompressUtil;
+import lombok.SneakyThrows;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.hc.core5.http.ContentType;
 import org.springframework.lang.Nullable;
 import org.springframework.web.multipart.MultipartFile;
@@ -33,6 +41,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author xijieyin <br> 2022/8/4 14:44
  * @since 1.0.0
  */
+@Slf4j
 public class FileServiceBuilder {
 
     static {
@@ -127,6 +136,60 @@ public class FileServiceBuilder {
         return FileManageType.LOCAL;
     }
 
+    @SneakyThrows
+    public static MultipartFile zip(MultipartFile file) {
+        // 如果文件大小小于1M就不需要压缩
+        if (file.getSize() < getConfig().getZipMinSize()) {
+            return file;
+        }
+        return new MultipartFileDto(file.getName()
+                , file.getOriginalFilename()
+                , file.getContentType()
+                , zip(file.getBytes(), file.getOriginalFilename()));
+    }
+
+    @SneakyThrows
+    public static byte[] zip(byte[] bytes, String filename) {
+        FileCompressionOption zipOption = getConfig().getZipOption();
+        if (zipOption.equals(FileCompressionOption.NONE)) {
+            return bytes;
+        }
+        String zipPath = getConfig().getZipTempPath();
+        String attach = zipPath + "/" + cn.hutool.core.lang.UUID.randomUUID().toString(true) + filename;
+        if (attach.endsWith(".jpg") || attach.endsWith(".png")) {
+            FileUtil.writeBytes(bytes, attach);
+            try {
+                String attachScale = zipPath + "/_" + cn.hutool.core.lang.UUID.randomUUID().toString(true) + filename;
+                // 对 图片 进行压缩
+                ImgUtil.scale(
+                        FileUtil.file(attach),
+                        FileUtil.file(attachScale),
+                        zipOption.getRatio()
+                );
+                try {
+                    return FileUtil.readBytes(attachScale);
+                } finally {
+                    // 返回成功之后删除压缩文件
+                    FileUtil.del(attachScale);
+                }
+            } catch (IORuntimeException e) {
+                log.error("图片压缩失败！");
+            } finally {
+                // 压缩成功之后删除原文件
+                FileUtil.del(attach);
+            }
+        } else if (attach.endsWith(".pdf")) {
+            // 对 PDF 进行压缩
+            return switch (zipOption) {
+                case HIGH -> PdfCompressUtil.compressPdf(bytes, CompressionOptions.highCompression());
+                case MEDIUM -> PdfCompressUtil.compressPdf(bytes, CompressionOptions.mediumCompression());
+                case LOW -> PdfCompressUtil.compressPdf(bytes, CompressionOptions.defaultOptions());
+                default -> bytes;
+            };
+        }
+        return bytes;
+    }
+
     /**
      * 根据传的类型使用不同的文件服务器类型上传
      *
@@ -136,7 +199,7 @@ public class FileServiceBuilder {
      */
     public static String upload(MultipartFile file) throws Exception {
         checkWordFileEmpty(file);
-        return FileServiceBuilder.build(getType()).upload(file);
+        return FileServiceBuilder.build(getType()).upload(zip(file));
     }
 
     /**
@@ -156,7 +219,7 @@ public class FileServiceBuilder {
         if (filename == null) {
             return upload(file);
         }
-        return FileServiceBuilder.build(getType()).upload(file, path, filename);
+        return FileServiceBuilder.build(getType()).upload(zip(file), path, filename);
     }
 
     /**
@@ -300,7 +363,7 @@ public class FileServiceBuilder {
         }
         String path;
         try (InputStream stream = connections != null ? connections.getInputStream() : connection.getInputStream()) {
-            path = FileServiceBuilder.upload(stream, ContentType.MULTIPART_FORM_DATA, fileName);
+            path = upload(stream, ContentType.MULTIPART_FORM_DATA, fileName);
         }
         if (connection != null) {
             connection.disconnect();

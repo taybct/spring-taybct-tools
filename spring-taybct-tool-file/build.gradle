@@ -4,6 +4,9 @@ dependencies {
     // 基础模块（内部模块，使用项目依赖）
     api project(':spring-taybct-tool-core')  // 替换为实际的内部模块路径
 
+    // Apache PDFBox
+    api "org.apache.pdfbox:pdfbox:${findProperty('taybct-project.pdfbox.version')}"
+
     // io常用工具类
     api "commons-io:commons-io:${findProperty('taybct-project.commons-io.version')}"
 

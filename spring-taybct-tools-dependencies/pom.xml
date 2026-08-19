@@ -62,6 +62,8 @@
         <commons-fileupload.version>1.6.0</commons-fileupload.version>
         <!--commons-httpclient-->
         <commons-httpclient.version>3.1</commons-httpclient.version>
+        <!-- Apache PDFBox -->
+        <pdfbox.version>3.0.7</pdfbox.version>
         <!-- io常用工具类 -->
         <commons-io.version>2.20.0</commons-io.version>
         <!--commons-lang3-->
@@ -578,6 +580,14 @@
                 <groupId>commons-fileupload</groupId>
                 <artifactId>commons-fileupload</artifactId>
                 <version>${commons-fileupload.version}</version>
+            </dependency>
+
+
+            <!-- Apache PDFBox -->
+            <dependency>
+                <groupId>org.apache.pdfbox</groupId>
+                <artifactId>pdfbox</artifactId>
+                <version>${pdfbox.version}</version>
             </dependency>
 
             <!--commons-io-->
