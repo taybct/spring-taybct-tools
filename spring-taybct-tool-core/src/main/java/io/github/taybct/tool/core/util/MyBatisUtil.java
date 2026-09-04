@@ -13,10 +13,8 @@ import com.baomidou.mybatisplus.annotation.DbType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableLogic;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.core.metadata.OrderItem;
 import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 import com.baomidou.mybatisplus.core.toolkit.reflect.GenericTypeUtils;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -36,7 +34,6 @@ import org.apache.ibatis.mapping.MappedStatement;
 import org.apache.ibatis.mapping.SqlCommandType;
 import org.postgresql.util.PGobject;
 import org.springframework.beans.BeanUtils;
-import org.springframework.util.Assert;
 
 import java.beans.IntrospectionException;
 import java.beans.PropertyDescriptor;
@@ -75,9 +72,9 @@ public class MyBatisUtil {
      * @author xijieyin <br> 2022/8/5 18:42
      * @since 1.0.0
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     public static <T> Page<T> genPage(Map<String, Object> params) {
-        return genPage(params, false);
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
@@ -90,15 +87,9 @@ public class MyBatisUtil {
      * @author xijieyin <br> 2022/8/5 18:42
      * @since 3.1.0
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     public static <T> Page<T> genPage(Map<String, Object> params, boolean clearQueryParams) {
-        Page<T> page = genPage(new SqlQueryParams(Convert.toLong(params.get(PageRequestConstants.PAGE_NUM))
-                , Convert.toLong(params.get(PageRequestConstants.PAGE_SIZE))
-                , Convert.toStr(params.get(PageRequestConstants.ORDER_BY_COLUMN))));
-        if (clearQueryParams) {
-            clearQueryParams(params);
-        }
-        return page;
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
@@ -109,28 +100,9 @@ public class MyBatisUtil {
      * @author xijieyin
      * @since 2.3.0
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     public static <T> Page<T> genPage(SqlQueryParams pageParams) {
-        Assert.notNull(pageParams, "请求参数不能为空");
-        Page<T> page = new Page<>();
-        // 当前页码
-        page.setCurrent(Optional.ofNullable(pageParams.getPageNum()).orElse(page.getCurrent()));
-        // 页面大小
-        page.setSize(Optional.ofNullable(pageParams.getPageSize()).orElse(page.getSize()));
-        // 排序
-        Optional.ofNullable(getPageOrder(pageParams.getPageOrder()))
-                // 先按 "," 分开
-                .map(order -> order.split(PageRequestConstants.FIELD_SEPARATE))
-                // 然后按 " " 分开
-                .ifPresent(sortArray -> Arrays.stream(sortArray).forEach(s -> {
-                    String[] sa = s.split(" ");
-                    if (sa.length > 1) {
-                        page.orders().add(sa[1].equalsIgnoreCase("asc") ? OrderItem.asc(sa[0]) : OrderItem.desc(sa[0]));
-                    } else {
-                        page.orders().add(OrderItem.asc(sa[0]));
-                    }
-                }));
-        return page;
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
@@ -140,12 +112,9 @@ public class MyBatisUtil {
      * @author xijieyin <br> 2022/8/5 18:43
      * @since 1.0.0
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     public static <T> Wrapper<T> genQueryWrapper(Map<String, Object> params, Class<T> clazz) {
-        return genQueryWrapper(JSONObject.parseObject(JSONObject.toJSONString(params)).toJavaObject(clazz)
-                , new SqlQueryParams(Convert.toLong(params.get(PageRequestConstants.PAGE_NUM))
-                        , Convert.toLong(params.get(PageRequestConstants.PAGE_SIZE))
-                        , Convert.toStr(params.get(PageRequestConstants.ORDER_BY_COLUMN))));
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
@@ -155,33 +124,9 @@ public class MyBatisUtil {
      * @author xijieyin
      * @since 2.3.0
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     public static <T> Wrapper<T> genQueryWrapper(T dto, SqlQueryParams pageParams) {
-        // 排序字段逗号隔开了
-        QueryWrapper<T> wrapper = new QueryWrapper<>(dto);
-        if (pageParams != null) {
-            String orderStr = Convert.toStr(pageParams.getPageOrder());
-            if (ObjectUtil.isNotEmpty(orderStr)) {
-                // 逗号隔开条件
-                Arrays.asList(orderStr.split(PageRequestConstants.FIELD_SEPARATE)).forEach(orders -> {
-                    // 空格隔开字段
-                    String[] fieldOrder = orders.split(PageRequestConstants.ORDER_SEPARATE);
-                    String field = fieldOrder[0];
-                    if (fieldOrder.length > 1) {
-                        String order = fieldOrder[1];
-                        if (order.equalsIgnoreCase("asc")) {
-                            wrapper.checkSqlInjection().orderByAsc(field);
-                        } else {
-                            wrapper.checkSqlInjection().orderByDesc(field);
-                        }
-                    } else {
-                        // 默认正序
-                        wrapper.checkSqlInjection().orderByAsc(field);
-                    }
-                });
-            }
-        }
-        return wrapper;
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
 
@@ -206,9 +151,9 @@ public class MyBatisUtil {
      * @author xijieyin
      * @since 2.3.0
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     public static String getPageOrder(SqlQueryParams pageParams) {
-        return getPageOrder(pageParams.getPageOrder());
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**

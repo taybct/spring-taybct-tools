@@ -1,6 +1,5 @@
 package io.github.taybct.tool.core.bean.service;
 
-import cn.hutool.core.collection.CollectionUtil;
 import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
@@ -13,7 +12,6 @@ import io.github.taybct.tool.core.util.MyBatisUtil;
 
 import java.io.Serializable;
 import java.util.*;
-import java.util.stream.Collectors;
 
 /**
  * 基础 service 继承自 mybatis plus 的 Iservice
@@ -36,9 +34,9 @@ public interface IBaseService<T extends BaseEntity> extends IService<T> {
      * @author xijieyin <br> 2022/8/26 16:25
      * @since 1.0.2
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     default Wrapper<T> customizeQueryWrapper(T dto, SqlQueryParams pageParams) {
-        return MyBatisUtil.genQueryWrapper(dto, pageParams);
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
@@ -81,9 +79,9 @@ public interface IBaseService<T extends BaseEntity> extends IService<T> {
      * @author xijieyin <br> 2022/8/26 16:38
      * @since 1.0.2
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     default IPage<T> customizeQueryPage(SqlQueryParams pageParams) {
-        return MyBatisUtil.genPage(pageParams);
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
@@ -121,17 +119,9 @@ public interface IBaseService<T extends BaseEntity> extends IService<T> {
      * @author xijieyin <br> 2022/8/26 16:39
      * @since 1.0.2
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     default List<? extends T> customizeList(T dto, SqlQueryParams pageParams) {
-        Page<T> page = (Page<T>) customizeQueryPage(pageParams);
-        // 这里不查询页数
-        page.setSearchCount(false);
-        return Optional.ofNullable(page(page, customizeQueryWrapper(dto, pageParams)))
-                .map(IPage::getRecords)
-                .map(list -> {
-                    mergeQueryExpansion(list);
-                    return list;
-                }).orElseGet(Collections::emptyList);
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
@@ -177,13 +167,9 @@ public interface IBaseService<T extends BaseEntity> extends IService<T> {
      * @author xijieyin <br> 2022/8/26 16:39
      * @since 1.0.2
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     default IPage<? extends T> customizePage(T dto, SqlQueryParams pageParams) {
-        return Optional.ofNullable(page(customizeQueryPage(pageParams), customizeQueryWrapper(dto, pageParams)))
-                .map(page -> {
-                    mergeQueryExpansion(page.getRecords());
-                    return page;
-                }).orElse(null);
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
@@ -244,9 +230,9 @@ public interface IBaseService<T extends BaseEntity> extends IService<T> {
      * @author xijieyin <br> 2022/9/26 11:38
      * @since 1.0.4
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     default T customizeGetById(Serializable id) {
-        return getById(id);
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
@@ -289,9 +275,9 @@ public interface IBaseService<T extends BaseEntity> extends IService<T> {
      * @author xijieyin <br> 2022/9/26 11:44
      * @since 1.0.4
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     default boolean customizeRemoveById(Serializable id) {
-        return removeById(id);
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
@@ -302,9 +288,9 @@ public interface IBaseService<T extends BaseEntity> extends IService<T> {
      * @author xijieyin <br> 2022/9/26 11:45
      * @since 1.0.4
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     default boolean customizeRemoveByIds(Collection<?> list) {
-        return removeByIds(list);
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
@@ -314,14 +300,9 @@ public interface IBaseService<T extends BaseEntity> extends IService<T> {
      * @author xijieyin <br> 2022/9/26 11:27
      * @since 1.0.4
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     default void mergeQueryExpansion(List<T> list) {
-        if (CollectionUtil.isNotEmpty(list)) {
-            Optional.ofNullable(
-                    queryExpansion(list.stream()
-                            .map(T::getId).collect(Collectors.toList()))
-            ).ifPresent(e -> list.forEach(t -> t.setExpansion(e.get(t.getId()))));
-        }
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
@@ -332,9 +313,9 @@ public interface IBaseService<T extends BaseEntity> extends IService<T> {
      * @author xijieyin <br> 2022/9/26 10:52
      * @since 1.0.4
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     default Map<Serializable, Map<String, Object>> queryExpansion(List<Serializable> ids) {
-        return Collections.emptyMap();
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
@@ -345,9 +326,9 @@ public interface IBaseService<T extends BaseEntity> extends IService<T> {
      * @author xijieyin <br> 2022/9/26 10:54
      * @since 1.0.4
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     default boolean saveExpansion(Collection<? extends T> list) {
-        return true;
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
@@ -358,9 +339,9 @@ public interface IBaseService<T extends BaseEntity> extends IService<T> {
      * @author xijieyin <br> 2022/9/26 11:07
      * @since 1.0.4
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     default boolean removeExpansion(Collection<?> list) {
-        return true;
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
 }

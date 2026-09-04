@@ -181,10 +181,9 @@ public class SqlPageParams implements ISqlPageParams, Serializable {
      * @param orderStr 排序字符串
      * @return 去除注入字符之后的字符串
      */
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     public String safePageOrder(String orderStr) {
-        // do nothing
-        return null;
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**

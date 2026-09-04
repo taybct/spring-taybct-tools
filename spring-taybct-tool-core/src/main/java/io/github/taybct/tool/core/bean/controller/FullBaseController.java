@@ -118,9 +118,9 @@ public interface FullBaseController<T extends BaseEntity
     @Operation(summary = "获取列表")
     //@PostMapping("list")
     @WebLog
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     default R<List<? extends T>> list(@RequestBody Q dto, SqlQueryParams sqlQueryParams) {
-        return R.data(getBaseService().customizeList(dto, sqlQueryParams));
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
@@ -166,9 +166,9 @@ public interface FullBaseController<T extends BaseEntity
     @Operation(summary = "获取分页")
     //@PostMapping("page")
     @WebLog
-    @Deprecated(since = "3.5.3")
+    @Deprecated(since = "3.5.3", forRemoval = true)
     default R<IPage<? extends T>> page(@RequestBody Q dto, SqlQueryParams sqlQueryParams) {
-        return R.data(getBaseService().customizePage(dto, sqlQueryParams));
+        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
