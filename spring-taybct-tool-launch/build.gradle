@@ -2,8 +2,8 @@ description = "Startup Module"
 dependencies {
     // 之前的依赖保持不变，此处省略...
 
-    // bootstrap 启动器
-    api("org.springframework.cloud:spring-cloud-starter-bootstrap:${findProperty('taybct-project.spring-cloud-build.version')}")
+    // bootstrap 启动器 新版本的 alibaba 不再支持 bootstrap
+    //api("org.springframework.cloud:spring-cloud-starter-bootstrap:${findProperty('taybct-project.spring-cloud-build.version')}")
 
     // spring test（scope=test 对应 testImplementation）
     api("org.springframework.boot:spring-boot-starter-test:${findProperty('taybct-project.spring-boot.version')}")

@@ -5,13 +5,13 @@
     <parent>
         <groupId>io.github.taybct</groupId>
         <artifactId>spring-taybct-tools</artifactId>
-        <version>3.5.4.1</version>
+        <version>3.5.5</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>io.github.taybct</groupId>
     <artifactId>spring-taybct-tool-launch</artifactId>
-    <version>3.5.4.1</version>
+    <version>3.5.5</version>
     <name>${project.artifactId}</name>
     <packaging>jar</packaging>
     <description>启动模块</description>
@@ -63,12 +63,14 @@
 
     <dependencies>
 
-        <!-- bootstrap 启动器 -->
+        <!-- bootstrap 启动器
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-bootstrap</artifactId>
             <version>${spring-cloud-build.version}</version>
         </dependency>
+        新版本的 alibaba 不再支持 bootstrap
+        -->
 
         <!--spring test-->
         <dependency>
