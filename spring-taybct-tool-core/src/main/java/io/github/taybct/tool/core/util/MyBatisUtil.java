@@ -25,7 +25,6 @@ import io.github.taybct.tool.core.config.DefaultTableFieldDefaultHandler;
 import io.github.taybct.tool.core.config.TableFieldDefaultHandler;
 import io.github.taybct.tool.core.constant.PageRequestConstants;
 import io.github.taybct.tool.core.mybatis.util.MybatisOptional;
-import io.github.taybct.tool.core.request.SqlQueryParams;
 import jakarta.validation.constraints.NotNull;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -93,19 +92,6 @@ public class MyBatisUtil {
     }
 
     /**
-     * 根据传入的参数构建分页
-     *
-     * @param pageParams 分页参数
-     * @return {@code Page<T>}
-     * @author xijieyin
-     * @since 2.3.0
-     */
-    @Deprecated(since = "3.5.3", forRemoval = true)
-    public static <T> Page<T> genPage(SqlQueryParams pageParams) {
-        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
-    }
-
-    /**
      * @param params 传入的参数
      * @param clazz  实体类类型
      * @return {@code Wrapper<T>}
@@ -118,19 +104,6 @@ public class MyBatisUtil {
     }
 
     /**
-     * @param pageParams 分页参数
-     * @param dto        实体类
-     * @return {@code Wrapper<T>}
-     * @author xijieyin
-     * @since 2.3.0
-     */
-    @Deprecated(since = "3.5.3", forRemoval = true)
-    public static <T> Wrapper<T> genQueryWrapper(T dto, SqlQueryParams pageParams) {
-        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
-    }
-
-
-    /**
      * 获取到分页信息
      *
      * @param params 请求参数
@@ -141,19 +114,6 @@ public class MyBatisUtil {
     public static int[] getPageInfo(Map<String, Object> params) {
         return new int[]{Convert.toInt(params.get(PageRequestConstants.PAGE_NUM), 1)
                 , Convert.toInt(params.get(PageRequestConstants.PAGE_SIZE), 10)};
-    }
-
-    /**
-     * 获取到排序字段，并且清除分页数据
-     *
-     * @param pageParams sql 查询对象
-     * @return 排序
-     * @author xijieyin
-     * @since 2.3.0
-     */
-    @Deprecated(since = "3.5.3", forRemoval = true)
-    public static String getPageOrder(SqlQueryParams pageParams) {
-        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**

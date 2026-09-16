@@ -7,7 +7,6 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import io.github.taybct.tool.core.bean.BaseEntity;
 import io.github.taybct.tool.core.mybatis.support.SqlPageParams;
-import io.github.taybct.tool.core.request.SqlQueryParams;
 import io.github.taybct.tool.core.util.MyBatisUtil;
 
 import java.io.Serializable;
@@ -20,24 +19,6 @@ import java.util.*;
  * @since 1.0.2
  */
 public interface IBaseService<T extends BaseEntity> extends IService<T> {
-
-
-    /**
-     * 自定义查询条件，这里默认是使用 {@link MyBatisUtil} 根据查询参数生成的条件,
-     * 这个查询条件是适用于分页和不分页的，就是说，分页不分页都是使用这个查询条件来查询，
-     * 除非，你自己继承之后再做判断
-     * 你可以继承他来修改你自己定义的查询条件
-     *
-     * @param dto        查询参数
-     * @param pageParams 分页参数
-     * @return Wrapper&lt;T&gt;
-     * @author xijieyin <br> 2022/8/26 16:25
-     * @since 1.0.2
-     */
-    @Deprecated(since = "3.5.3", forRemoval = true)
-    default Wrapper<T> customizeQueryWrapper(T dto, SqlQueryParams pageParams) {
-        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
-    }
 
     /**
      * 自定义查询条件，这里默认是使用 {@link MyBatisUtil} 根据查询参数生成的条件,
@@ -76,20 +57,6 @@ public interface IBaseService<T extends BaseEntity> extends IService<T> {
      *
      * @param pageParams 分页参数
      * @return IPage&lt;T&gt;
-     * @author xijieyin <br> 2022/8/26 16:38
-     * @since 1.0.2
-     */
-    @Deprecated(since = "3.5.3", forRemoval = true)
-    default IPage<T> customizeQueryPage(SqlQueryParams pageParams) {
-        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
-    }
-
-    /**
-     * 自定义查询分页，这里默认是使用 {@link MyBatisUtil} 根据查询参数生成的分页
-     * 你可以继承他来修改你自己定义的分页
-     *
-     * @param pageParams 分页参数
-     * @return IPage&lt;T&gt;
      * @author xijieyin <br> 2026/4/21 17:56
      * @since 3.5.3
      */
@@ -108,20 +75,6 @@ public interface IBaseService<T extends BaseEntity> extends IService<T> {
      */
     default IPage<T> customizeQueryPage(Map<String, Object> params) {
         return SqlPageParams.of(params).allowedSort(getEntityClass()).genPage();
-    }
-
-    /**
-     * 自定义列表查询
-     *
-     * @param dto        查询参数
-     * @param pageParams SQL 查询参数
-     * @return List&lt;T&gt;
-     * @author xijieyin <br> 2022/8/26 16:39
-     * @since 1.0.2
-     */
-    @Deprecated(since = "3.5.3", forRemoval = true)
-    default List<? extends T> customizeList(T dto, SqlQueryParams pageParams) {
-        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
@@ -156,20 +109,6 @@ public interface IBaseService<T extends BaseEntity> extends IService<T> {
         page.setSearchCount(false);
         return Optional.ofNullable(page(page, customizeQueryWrapper(params)))
                 .map(IPage::getRecords).orElseGet(Collections::emptyList);
-    }
-
-    /**
-     * 自定义分页查询
-     *
-     * @param dto        查询参数
-     * @param pageParams 分页参数
-     * @return IPage&lt;T&gt;
-     * @author xijieyin <br> 2022/8/26 16:39
-     * @since 1.0.2
-     */
-    @Deprecated(since = "3.5.3", forRemoval = true)
-    default IPage<? extends T> customizePage(T dto, SqlQueryParams pageParams) {
-        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**

@@ -10,7 +10,6 @@ import io.github.taybct.tool.core.bean.service.IBaseService;
 import io.github.taybct.tool.core.constant.OperateType;
 import io.github.taybct.tool.core.constant.PageRequestConstants;
 import io.github.taybct.tool.core.mybatis.support.SqlPageParams;
-import io.github.taybct.tool.core.request.SqlQueryParams;
 import io.github.taybct.tool.core.result.R;
 import io.github.taybct.tool.core.util.BeanUtil;
 import io.github.taybct.tool.core.util.MyBatisUtil;
@@ -18,7 +17,9 @@ import io.github.taybct.tool.core.util.SpringUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.io.Serializable;
 import java.util.Collection;
@@ -110,23 +111,6 @@ public interface FullBaseController<T extends BaseEntity
      * 获取列表信息
      *
      * @param dto            {@literal 请求参数}
-     * @param sqlQueryParams SQL 查询参数
-     * @return {@code R<List < ? extends T>>}
-     * @author xijieyin <br> 2022/8/4 18:34
-     * @since 1.0.0
-     */
-    @Operation(summary = "获取列表")
-    //@PostMapping("list")
-    @WebLog
-    @Deprecated(since = "3.5.3", forRemoval = true)
-    default R<List<? extends T>> list(@RequestBody Q dto, SqlQueryParams sqlQueryParams) {
-        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
-    }
-
-    /**
-     * 获取列表信息
-     *
-     * @param dto            {@literal 请求参数}
      * @param sqlPageParams SQL 分页参数
      * @return {@code R<List < ? extends T>>}
      * @author xijieyin <br> 2026/4/21 17:54
@@ -152,23 +136,6 @@ public interface FullBaseController<T extends BaseEntity
     @WebLog
     default R<IPage<? extends T>> page(@RequestParam(required = false) Map<String, Object> params) {
         return R.data(getBaseService().customizePage(params));
-    }
-
-    /**
-     * 获取分页
-     *
-     * @param dto            {@literal 请求参数}
-     * @param sqlQueryParams {@literal 分页参数}
-     * @return {@code R<IPage < ? extends T>>}
-     * @author xijieyin <br> 2022/8/4 18:36
-     * @since 1.0.0
-     */
-    @Operation(summary = "获取分页")
-    //@PostMapping("page")
-    @WebLog
-    @Deprecated(since = "3.5.3", forRemoval = true)
-    default R<IPage<? extends T>> page(@RequestBody Q dto, SqlQueryParams sqlQueryParams) {
-        throw new UnsupportedOperationException("This method is deprecated and will be removed in a future version.");
     }
 
     /**
