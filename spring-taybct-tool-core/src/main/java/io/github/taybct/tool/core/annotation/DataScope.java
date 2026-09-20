@@ -203,7 +203,7 @@ public @interface DataScope {
      *
      * @return DbType
      */
-    DbType dbtype() default DbType.POSTGRE_SQL;
+    DbType dbtype() default DbType.OTHER;
 
     /**
      * 是否包含查询权限子集

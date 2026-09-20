@@ -99,6 +99,24 @@ public class DataScopeUtil {
             "OR CAST(dept_table_m_alias.{deptId} AS VARCHAR) = ANY(STRING_TO_ARRAY(dept_table_s_alias.{deptPidAll}, ','))";
 
     /**
+     * 数据库类型是 sqlite 时使用
+     */
+    private static final String singleConditionUserTemplateSQLite =
+            " and ( dept_table_s_alias.{deptId} = dept_table_m_alias.{deptId} %s %s) ";
+
+    /**
+     * IC（include children）
+     */
+    private static final String singleConditionUserTemplateSQLiteIC =
+            " or instr(',' || dept_table_m_alias.{deptPidAll} || ',', ',' || dept_table_s_alias.{deptId} || ',') > 0 ";
+
+    /**
+     * IP（include parents）
+     */
+    private static final String singleConditionUserTemplateSQLiteIP =
+            " OR instr(',' || dept_table_s_alias.{deptPidAll} || ',', ',' || dept_table_m_alias.{deptId} || ',') > 0";
+
+    /**
      * 数据库类型是 MySQL 时使用
      */
     private static final String singleConditionUserTemplateMySQL =
@@ -145,6 +163,22 @@ public class DataScopeUtil {
      */
     private static final String singleConditionRoleTemplatePGSQLIP =
             "OR CAST(dept_table_m_alias.{deptId} AS VARCHAR) = ANY(STRING_TO_ARRAY(dept_table_s_alias.{deptPidAll}, ','))";
+
+    /**
+     * 数据库类型是 sqlite 时使用
+     */
+    private static final String singleConditionRoleTemplateSQLite =
+            " and (role_scope_table_alias.dept_id = dept_table_m_alias.{deptId} %s %s )";
+    /**
+     * include children
+     */
+    private static final String singleConditionRoleTemplateSQLiteIC =
+            "or instr(',' || dept_table_m_alias.{deptPidAll} || ',', ',' || role_scope_table_alias.dept_id || ',') > 0";
+    /**
+     * include parents
+     */
+    private static final String singleConditionRoleTemplateSQLiteIP =
+            "OR instr(',' || dept_table_s_alias.{deptPidAll} || ',', ',' || dept_table_m_alias.{deptId} || ',') > 0";
 
     /**
      * 数据库类型是 MySQL 时使用
@@ -297,6 +331,18 @@ public class DataScopeUtil {
                 }
                 singleConditionUser.append(String.format(singleConditionUserTemplateORACLE, includeChildrenU, includeParentsU));
                 singleConditionRole.append(String.format(singleConditionRoleTemplateORACLE, includeChildrenR, includeParentsR));
+                break;
+            default:
+                if (dataScope.isIncludeChildren()) {
+                    includeChildrenU = singleConditionUserTemplateSQLiteIC;
+                    includeChildrenR = singleConditionRoleTemplateSQLiteIC;
+                }
+                if (dataScope.isIncludeParents()) {
+                    includeParentsU = singleConditionUserTemplateSQLiteIP;
+                    includeParentsR = singleConditionRoleTemplateSQLiteIP;
+                }
+                singleConditionUser.append(String.format(singleConditionUserTemplateSQLite, includeChildrenU, includeParentsU));
+                singleConditionRole.append(String.format(singleConditionRoleTemplateSQLite, includeChildrenR, includeParentsR));
                 break;
         }
 //
