@@ -51,7 +51,7 @@ maven 引入依赖
 
 #### 历史发行版本
 
-[Release](https://mangocrisp.top/code/taybct/release/)
+[Release](https://mangocrisp.github.io/code/taybct/release/)
 
 #### 免责声明
 
