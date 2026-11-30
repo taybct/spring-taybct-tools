@@ -2,7 +2,10 @@ package io.github.taybct.tool.core.util.rsa;
 
 import io.github.taybct.tool.core.constant.PropertiesPrefixConstants;
 import lombok.Data;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.validation.annotation.Validated;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -14,6 +17,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @since 1.0.5
  */
 @Data
+@Validated
 @ConfigurationProperties(PropertiesPrefixConstants.RSA)
 public class RSAProperties implements Serializable {
 
@@ -31,7 +35,8 @@ public class RSAProperties implements Serializable {
     /**
      * 生成证书的时候配置的 密码
      */
-    private String password = "taybct";
+    @NotBlank(message = "rsa password must not be blank")
+    private String password;
     /**
      * 过期检查
      */
@@ -39,6 +44,7 @@ public class RSAProperties implements Serializable {
     /**
      * 解密对类型
      */
+    @Valid
     private Map<String, RSAProperties> type = new ConcurrentHashMap<>();
 
 }

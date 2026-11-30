@@ -2,7 +2,10 @@ package io.github.taybct.tool.core.util.sm;
 
 import io.github.taybct.tool.core.constant.PropertiesPrefixConstants;
 import lombok.Data;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.validation.annotation.Validated;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -16,6 +19,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @since 2.4.0-beta.11
  */
 @Data
+@Validated
 @ConfigurationProperties(PropertiesPrefixConstants.SM2)
 public class SM2Properties implements Serializable {
 
@@ -33,7 +37,8 @@ public class SM2Properties implements Serializable {
     /**
      * 生成证书的时候配置的 密码
      */
-    private String password = "taybct";
+    @NotBlank(message = "sm2 password must not be blank")
+    private String password;
     /**
      * 过期检查
      */
@@ -41,6 +46,7 @@ public class SM2Properties implements Serializable {
     /**
      * 解密对类型
      */
+    @Valid
     private Map<String, SM2Properties> type = new ConcurrentHashMap<>();
 
 }
