@@ -60,6 +60,7 @@ public class ModelConvertibleListener<T> implements ReadListener<ModelConvertibl
         cachedDataList.add(data);
         if (size > 0 && cachedDataList.size() >= size) {
             accept(cachedDataList);
+            cachedDataList.clear();
         }
     }
 
