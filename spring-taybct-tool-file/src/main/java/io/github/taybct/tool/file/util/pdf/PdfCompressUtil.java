@@ -51,7 +51,24 @@ public class PdfCompressUtil {
      * @throws IOException 异常
      */
     public static byte[] compressPdf(byte[] bytes, CompressionOptions options) throws IOException {
+        if (bytes == null) {
+            throw new IllegalArgumentException("PDF bytes must not be null");
+        }
+        if (options == null) {
+            options = CompressionOptions.defaultOptions();
+        }
+        // 0. 安全限制：输入文件大小上限（防止恶意大文件 OOM）
+        if (bytes.length > options.getMaxFileSizeBytes()) {
+            throw new IOException("PDF file too large: " + bytes.length + " bytes, limit "
+                    + options.getMaxFileSizeBytes() + " bytes");
+        }
         try (PDDocument document = Loader.loadPDF(bytes)) {
+            // 0b. 安全限制：页数上限
+            int pageCount = document.getNumberOfPages();
+            if (pageCount > options.getMaxPages()) {
+                throw new IOException("PDF page count too large: " + pageCount + ", limit "
+                        + options.getMaxPages());
+            }
             // 1. 图片压缩
             if (options.isCompressImages()) {
                 compressImages(document, options);

@@ -16,6 +16,9 @@ import lombok.Data;
 @Data
 @Builder
 public class CompressionOptions {
+
+    public static final long DEFAULT_MAX_FILE_SIZE = 50L * 1024 * 1024;  // 50MB
+    public static final int DEFAULT_MAX_PAGES = 500;
     // 图片压缩相关
     private boolean compressImages;          // 是否压缩图片
     private float imageQuality;               // JPEG质量 0.0~1.0，默认0.8
@@ -32,6 +35,12 @@ public class CompressionOptions {
 
     // 字体优化
     private boolean subsetFonts;              // 是否对嵌入字体做子集化（需额外处理）
+
+    // 安全限制（防止恶意 PDF 导致 OOM）
+    @Builder.Default
+    private long maxFileSizeBytes = DEFAULT_MAX_FILE_SIZE;  // 输入文件上限，默认 50MB
+    @Builder.Default
+    private int maxPages = DEFAULT_MAX_PAGES;                          // PDF 页数上限，默认 500
 
     // 默认配置（平衡大小与质量）
     public static CompressionOptions defaultOptions() {

@@ -349,11 +349,6 @@
                 <version>${spring.version}</version>
             </dependency>
 
-            <dependency>
-                <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-context</artifactId>
-                <version>${spring-cloud-build.version}</version>
-            </dependency>
 
             <!--这里加密工具需要-->
             <dependency>
@@ -362,26 +357,8 @@
                 <version>${spring-security-crypto.version}</version>
             </dependency>
 
-            <!-- bootstrap 启动器 -->
-            <dependency>
-                <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-starter-bootstrap</artifactId>
-                <version>${spring-cloud-build.version}</version>
-            </dependency>
 
-            <!-- spring 客户端负载均衡器 -->
-            <dependency>
-                <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-starter-loadbalancer</artifactId>
-                <version>${spring-cloud-build.version}</version>
-            </dependency>
 
-            <!-- SpringCloud Openfeign 服务调用 -->
-            <dependency>
-                <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-starter-openfeign</artifactId>
-                <version>${spring-cloud-build.version}</version>
-            </dependency>
 
             <!--Spring web-->
             <dependency>

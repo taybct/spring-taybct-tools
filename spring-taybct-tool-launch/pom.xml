@@ -67,7 +67,6 @@
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-bootstrap</artifactId>
-            <version>${spring-cloud-build.version}</version>
         </dependency>
         新版本的 alibaba 不再支持 bootstrap
         -->

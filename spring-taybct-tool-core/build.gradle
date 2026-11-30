@@ -49,7 +49,7 @@ dependencies {
 
     api "org.springframework:spring-tx:${findProperty('taybct-project.spring.version')}"
 
-    api "org.springframework.cloud:spring-cloud-context:${findProperty('taybct-project.spring-cloud-build.version')}"
+    api "org.springframework.cloud:spring-cloud-context"
 
     //mvc 配置
     compileOnly "org.springframework:spring-webmvc:${findProperty('taybct-project.spring.version')}"

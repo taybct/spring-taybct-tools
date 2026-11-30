@@ -55,11 +55,7 @@ dependencyManagement {
         if (project.hasProperty('taybct-project.spring-boot-admin.version')) dependency "de.codecentric:spring-boot-admin-starter-server:${findProperty('taybct-project.spring-boot-admin.version')}"
         if (project.hasProperty('taybct-project.spring-boot-admin.version')) dependency "de.codecentric:spring-boot-admin-server-ui:${findProperty('taybct-project.spring-boot-admin.version')}"
 
-        // Spring Cloud 相关
-        if (project.hasProperty('taybct-project.spring-cloud-build.version')) dependency "org.springframework.cloud:spring-cloud-context:${findProperty('taybct-project.spring-cloud-build.version')}"
-        if (project.hasProperty('taybct-project.spring-cloud-build.version')) dependency "org.springframework.cloud:spring-cloud-starter-bootstrap:${findProperty('taybct-project.spring-cloud-build.version')}"
-        if (project.hasProperty('taybct-project.spring-cloud-build.version')) dependency "org.springframework.cloud:spring-cloud-starter-loadbalancer:${findProperty('taybct-project.spring-cloud-build.version')}"
-        if (project.hasProperty('taybct-project.spring-cloud-build.version')) dependency "org.springframework.cloud:spring-cloud-starter-openfeign:${findProperty('taybct-project.spring-cloud-build.version')}"
+        // Spring Cloud 相关：版本由 spring-cloud-dependencies BOM 统一管理
 
         // Spring Security
         if (project.hasProperty('taybct-project.spring-security-crypto.version')) dependency "org.springframework.security:spring-security-crypto:${findProperty('taybct-project.spring-security-crypto.version')}"
