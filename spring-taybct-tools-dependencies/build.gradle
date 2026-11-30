@@ -12,16 +12,11 @@ dependencyManagement {
         mavenBom "org.springframework.boot:spring-boot-dependencies:${findProperty('taybct-project.spring-boot.version') ?: '3.5.16'}"
     }
     dependencies {
-        // Bouncycastle 相关
-        if (project.hasProperty('taybct-project.jdk15on.version')) dependency "org.bouncycastle:bcprov-jdk15on:${findProperty('taybct-project.jdk15on.version')}"
-        // Bouncycastle 相关（用 dependency 声明版本，供其他模块继承）
-        if (project.hasProperty('taybct-project.jdk15on.version')) dependency "org.bouncycastle:bcpkix-jdk15on:${findProperty('taybct-project.jdk15on.version')}"
-        if (project.hasProperty('taybct-project.jdk15on.version')) dependency "org.bouncycastle:bcprov-ext-jdk15on:${findProperty('taybct-project.jdk15on.version')}"
+        // Bouncycastle 相关：统一使用 jdk18on
         if (project.hasProperty('taybct-project.jdk18on.version')) dependency "org.bouncycastle:bcpg-jdk18on:${findProperty('taybct-project.jdk18on.version')}"
         if (project.hasProperty('taybct-project.jdk18on.version')) dependency "org.bouncycastle:bcutil-jdk18on:${findProperty('taybct-project.jdk18on.version')}"
         if (project.hasProperty('taybct-project.jdk18on.version')) dependency "org.bouncycastle:bcprov-jdk18on:${findProperty('taybct-project.jdk18on.version')}"
         if (project.hasProperty('taybct-project.jdk18on.version')) dependency "org.bouncycastle:bcpkix-jdk18on:${findProperty('taybct-project.jdk18on.version')}"
-        if (project.hasProperty('taybct-project.bcprov-ext-jdk18on.version')) dependency "org.bouncycastle:bcprov-ext-jdk18on:${findProperty('taybct-project.bcprov-ext-jdk18on.version')}"
 
         // 公共基础类
         if (project.hasProperty('taybct-project.commons-lang3.version')) dependency "org.apache.commons:commons-lang3:${findProperty('taybct-project.commons-lang3.version')}"

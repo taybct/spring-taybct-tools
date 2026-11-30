@@ -111,7 +111,6 @@ dependencies {
     api "org.bouncycastle:bcprov-jdk18on:${findProperty('taybct-project.jdk18on.version')}"
     api "org.bouncycastle:bcutil-jdk18on:${findProperty('taybct-project.jdk18on.version')}"
     api "org.bouncycastle:bcpkix-jdk18on:${findProperty('taybct-project.jdk18on.version')}"
-    api "org.bouncycastle:bcprov-ext-jdk18on:${findProperty('taybct-project.bcprov-ext-jdk18on.version')}"
 
     //easyexcel poi 操作导入导出 excel
     compileOnly "com.alibaba:easyexcel:${findProperty('taybct-project.easyexcel.version')}"

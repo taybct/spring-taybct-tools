@@ -364,11 +364,6 @@
             <artifactId>bcpkix-jdk18on</artifactId>
             <version>${jdk18on.version}</version>
         </dependency>
-        <dependency>
-            <groupId>org.bouncycastle</groupId>
-            <artifactId>bcprov-ext-jdk18on</artifactId>
-            <version>${bcprov-ext-jdk18on.version}</version>
-        </dependency>
 
         <!--easyexcel poi 操作导入导出 excel-->
         <dependency>
