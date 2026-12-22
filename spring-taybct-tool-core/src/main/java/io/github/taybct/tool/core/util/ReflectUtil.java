@@ -18,11 +18,10 @@ package io.github.taybct.tool.core.util;
 
 import org.springframework.core.MethodParameter;
 import org.springframework.core.ParameterNameDiscoverer;
+import org.springframework.core.StandardReflectionParameterNameDiscoverer;
+import org.springframework.core.annotation.SynthesizingMethodParameter;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Executable;
 import java.lang.reflect.Method;
-import java.lang.reflect.Parameter;
 
 /**
  *
@@ -36,21 +35,9 @@ import java.lang.reflect.Parameter;
 public class ReflectUtil extends cn.hutool.core.util.ReflectUtil {
 
     /**
-     * 直接读取 {@link Parameter#getName()} 作为参数名。
-     * <p>
-     * 依赖编译期开启 {@code -parameters}；未开启时 JDK 会返回 {@code arg0}、{@code arg1} 等合成名。
+     * 从反射参数元数据读取参数名，需要编译期开启 {@code -parameters}
      */
-    private static final ParameterNameDiscoverer PARAMETER_NAME_DISCOVERER = new ParameterNameDiscoverer() {
-        @Override
-        public String[] getParameterNames(Method method) {
-            return resolveParameterNames(method);
-        }
-
-        @Override
-        public String[] getParameterNames(Constructor<?> constructor) {
-            return resolveParameterNames(constructor);
-        }
-    };
+    private static final ParameterNameDiscoverer PARAMETER_NAME_DISCOVERER = new StandardReflectionParameterNameDiscoverer();
 
     /**
      * 获取方法参数信息
@@ -60,24 +47,18 @@ public class ReflectUtil extends cn.hutool.core.util.ReflectUtil {
      * @return {MethodParameter}
      */
     public static MethodParameter getMethodParameter(Method method, int parameterIndex) {
-        MethodParameter methodParameter = new MethodParameter(method, parameterIndex);
-        methodParameter.initParameterNameDiscovery(PARAMETER_NAME_DISCOVERER);
-        return methodParameter;
+        return new ParameterInfo(method, parameterIndex);
     }
 
     /**
-     * 解析可执行对象的参数名
-     *
-     * @param executable 方法或构造器
-     * @return 参数名数组，顺序与参数位置一致
+     * 支持合成注解并自动完成参数名发现的参数描述
      */
-    private static String[] resolveParameterNames(Executable executable) {
-        Parameter[] parameters = executable.getParameters();
-        String[] names = new String[parameters.length];
-        for (int index = 0; index < parameters.length; index++) {
-            names[index] = parameters[index].getName();
+    private static final class ParameterInfo extends SynthesizingMethodParameter {
+
+        private ParameterInfo(Method method, int parameterIndex) {
+            super(method, parameterIndex);
+            initParameterNameDiscovery(PARAMETER_NAME_DISCOVERER);
         }
-        return names;
     }
 
 }
