@@ -202,7 +202,7 @@ subprojects {subproject ->
                             developer {
                                 id = 'crisp'
                                 name = 'Mango Crisp'
-                                email = '15014633363@163.com'
+                                email = '2415446179@qq.com'
                                 url = 'https://mangocrisp.github.io'
                                 organization = 'io.github.taybct'
                                 organizationUrl = 'https://github.com/taybct'
@@ -277,7 +277,7 @@ subprojects {subproject ->
                 repoOwner = 'mangocrisp' // 例如：octocat
                 commitAuthor {
                     name = "Mango Crisp"
-                    email = "15014633363@163.com"
+                    email = "2415446179@qq.com"
                 }
             }
         }
@@ -307,7 +307,7 @@ jreleaser {
             repoOwner = 'mangocrisp' // 例如：octocat
             commitAuthor {
                 name = "Mango Crisp"
-                email = "15014633363@163.com"
+                email = "2415446179@qq.com"
             }
         }
     }
