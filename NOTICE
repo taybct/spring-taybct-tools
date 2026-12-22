@@ -1,66 +1,68 @@
-# NOTICE file for Spring TayBct Tools (v3.5.2)
+# NOTICE file for Spring TayBct Tools (v3.5.5)
 
 ## Copyright Information
-Copyright (c) 2025, taybct (15014633363@163.com).
+Copyright (c) 2025-2026, taybct (https://gitcode.com/taybct).
 
 This software is licensed under the Apache License, Version 2.0.
 See LICENSE file for details.
 You may obtain a copy of the License at:
-http://www.apache.org/licenses/LICENSE-2.0
-
+https://www.apache.org/licenses/LICENSE-2.0
 
 ## Included Open-Source Components
-This project incorporates code from the following open-source projects,
-which are governed by their respective licenses:
 
-### 1. Components Licensed under Apache License 2.0
-#### 1.1 Alibaba Open Source Projects
-- Druid (versions 1.2.7+)
-  - Copyright 2011-2025 Alibaba Group Holding Ltd.
-  - Source: https://github.com/alibaba/druid
-- EasyExcel (versions 3.4.0+)
-  - Copyright 2018-2025 Alibaba Group Holding Ltd.
-  - Source: https://github.com/alibaba/easyexcel
-- Spring Cloud Alibaba (versions 2022.0.0.6+)
-  - Includes: spring-cloud-alibaba-commons, spring-cloud-alibaba-nacos, spring-cloud-alibaba-sentinel, etc.
-  - Copyright 2018-2025 Alibaba Group Holding Ltd.
-  - Source: https://github.com/alibaba/spring-cloud-alibaba
-- Sentinel (versions 1.8.9+)
-  - Includes: sentinel-core, sentinel-transport, sentinel-spring-webmvc-adapter, etc.
-  - Copyright 2018-2025 Alibaba Group Holding Ltd.
-  - Source: https://github.com/alibaba/Sentinel
-- Nacos (versions 2.3.0+)
-  - Includes: nacos-client, nacos-common, nacos-encryption, etc.
-  - Copyright 2018-2025 Alibaba Group Holding Ltd.
-  - Source: https://github.com/alibaba/nacos
+### 1. Source code copied or adapted from other projects
+The following source files contain code copied or adapted from open-source projects.
+Their original copyright and license notices are retained in the files, and
+modifications are documented in docs/modifications.md.
 
-#### 1.2 Other Apache 2.0 Licensed Components
-- Elasticsearch Java API Client (version 8.8.0+)
-  - Copyright 2010-2025 Elasticsearch B.V.
-  - Source: https://github.com/elastic/elasticsearch-java
-- EasyPoi (versions 4.4.0+)
-  - Copyright 2014-2025 帆软软件 (FanRuan Software)
-  - Source: https://gitee.com/lemur/easypoi
+- SentinelFeign.java
+  - Source: Spring Cloud Alibaba (https://github.com/alibaba/spring-cloud-alibaba)
+  - Copyright 2013-2023 the original author or authors
+  - License: Apache License 2.0
+- feign/BaseBuilder.java
+  - Source: OpenFeign (https://github.com/OpenFeign/feign)
+  - Copyright 2012-2023 The Feign Authors
+  - License: Apache License 2.0
+- MybatisMapperProxy.java
+  - Source: MyBatis-Plus (https://github.com/baomidou/mybatis-plus)
+  - Copyright (c) 2011-2022, baomidou (jobob@qq.com)
+  - License: Apache License 2.0
+- ReflectLambdaMeta.java
+  - Source: MyBatis-Plus (https://github.com/baomidou/mybatis-plus)
+  - Copyright (c) 2011-2023, baomidou (jobob@qq.com)
+  - License: Apache License 2.0
+- AbstractDataBufferDecoder.java
+  - Source: Spring Framework (https://github.com/spring-projects/spring-framework)
+  - Copyright 2002-2024 the original author or authors
+  - License: Apache License 2.0
 
+### 2. Maven dependencies
+This project declares its third-party dependencies via Maven. Those dependencies
+are not bundled into this source repository; the complete list of resolved
+dependencies with their exact versions and licenses is available in THIRD-PARTY.txt.
+Principal dependencies include, among others:
 
-### 2. Components Licensed under Eclipse Public License (EPL) 2.0
-- JUnit Jupiter API (version 5.9.0+)
-  - Copyright 2015-2025 JUnit Team
-  - Source: https://github.com/junit-team/junit5
+#### Apache License 2.0
+- Alibaba Druid (https://github.com/alibaba/druid)
+- Alibaba EasyExcel (https://github.com/alibaba/easyexcel)
+- Spring Cloud Alibaba (https://github.com/alibaba/spring-cloud-alibaba)
+- Alibaba Sentinel (https://github.com/alibaba/Sentinel)
+- Nacos (https://github.com/alibaba/nacos)
+- Elasticsearch Java API Client (https://github.com/elastic/elasticsearch-java)
+- EasyPoi (https://gitee.com/lemur/easypoi)
+- MyBatis-Plus (https://github.com/baomidou/mybatis-plus)
 
+#### Eclipse Public License 2.0
+- JUnit Jupiter (https://github.com/junit-team/junit5)
 
-### 3. Components Licensed under GNU Lesser General Public License (LGPL)
-- Logback (versions 1.3.8+)
-  - Includes: logback-classic, logback-core
-  - Copyright 1999-2025 QOS.ch
-  - Source: https://logback.qos.ch/
+#### Eclipse Public License 1.0 / GNU Lesser General Public License 2.1 (dual-licensed)
+- Logback (https://logback.qos.ch/)
 
+#### Mulan Permissive Software License v2
+- Hutool (https://github.com/looly/hutool)
 
 ## Additional Terms
-- The above dependencies are imported via Maven, and their code is included in the distribution of this project.
-- A full list of third-party dependencies (including versions and detailed licenses)
-  is available in the `THIRD-PARTY.txt` file generated by the license-maven-plugin.
 - All third-party components are used in compliance with their respective licenses.
-- Modifications to included components (if any) are documented in ./docs/modifications.md.
-- Redistribution of this software in binary form must retain this NOTICE file
-  and the accompanying LICENSE file in the root directory.
+- Modifications to copied or adapted components are documented in docs/modifications.md.
+- Redistribution of this software in source or binary form must retain this NOTICE
+  file and the accompanying LICENSE file in the root directory.

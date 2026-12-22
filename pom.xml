@@ -425,12 +425,10 @@
                 <artifactId>license-maven-plugin</artifactId>
                 <version>2.7.0</version>
                 <configuration>
-                    <!-- 生成 NOTICE 文件的位置（项目根目录） -->
+                    <!-- 生成 THIRD-PARTY.txt 的位置（项目根目录） -->
                     <outputDirectory>${project.basedir}</outputDirectory>
                     <!-- 包含直接依赖和间接依赖 -->
                     <includeTransitiveDependencies>true</includeTransitiveDependencies>
-                    <!-- 排除无需声明的依赖（可选） -->
-                    <excludedGroups>com.yourcompany.internal</excludedGroups>
                 </configuration>
                 <executions>
                     <execution>
