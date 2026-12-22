@@ -25,6 +25,16 @@ allprojects {it ->
 // 所有项目通用配置
 subprojects {subproject ->
 
+    // 将许可证与归属声明打入所有 JAR
+    tasks.withType(Jar).configureEach {
+        from(rootProject.file('LICENSE')) {
+            into 'META-INF'
+        }
+        from(rootProject.file('NOTICE')) {
+            into 'META-INF'
+        }
+    }
+
     apply plugin: 'io.spring.dependency-management'
     apply plugin: 'maven-publish'
     apply plugin: 'signing'

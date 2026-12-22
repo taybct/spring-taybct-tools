@@ -274,6 +274,16 @@
                     <include>**/*.xml</include>
                 </includes>
             </resource>
+            <!-- 将根目录的许可证与归属声明打入 jar 的 META-INF -->
+            <resource>
+                <directory>${maven.multiModuleProjectDirectory}</directory>
+                <targetPath>META-INF</targetPath>
+                <includes>
+                    <include>LICENSE</include>
+                    <include>NOTICE</include>
+                </includes>
+                <filtering>false</filtering>
+            </resource>
         </resources>
         <!--设置子项目不需要指定maven插件版本-->
         <pluginManagement>
@@ -419,24 +429,19 @@
                     </execution>
                 </executions>
             </plugin>
-            <!-- 自动收集项目依赖的许可证信息，并生成 NOTICE 文件 -->
+            <!-- 生成依赖许可证清单 THIRD-PARTY.txt，需要时显式执行：mvn license:aggregate-add-third-party -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>license-maven-plugin</artifactId>
                 <version>2.7.0</version>
                 <configuration>
-                    <!-- 生成 THIRD-PARTY.txt 的位置（项目根目录） -->
-                    <outputDirectory>${project.basedir}</outputDirectory>
+                    <!-- 输出到项目根目录 -->
+                    <outputDirectory>${maven.multiModuleProjectDirectory}</outputDirectory>
                     <!-- 包含直接依赖和间接依赖 -->
                     <includeTransitiveDependencies>true</includeTransitiveDependencies>
+                    <!-- 排除同属本项目的内部模块 -->
+                    <excludedGroups>io.github.taybct</excludedGroups>
                 </configuration>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>aggregate-add-third-party</goal> <!-- 收集依赖信息 -->
-                        </goals>
-                    </execution>
-                </executions>
             </plugin>
         </plugins>
     </build>
