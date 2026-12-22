@@ -16,6 +16,8 @@
 
 package io.github.taybct.tool.core.util;
 
+import com.baomidou.mybatisplus.core.toolkit.StringPool;
+
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.text.MessageFormat;
@@ -31,6 +33,13 @@ import java.util.concurrent.ThreadLocalRandom;
  * @since 1.0.0
  */
 public class StringUtil extends org.apache.commons.lang3.StringUtils {
+
+    public interface StrPool {
+        char U_A = 'A';
+        char L_A = 'a';
+        char U_Z = 'Z';
+        char L_Z = 'z';
+    }
 
     private final static String encryptChar = "*";
 
@@ -479,9 +488,9 @@ public class StringUtil extends org.apache.commons.lang3.StringUtils {
      */
     public static String lowerFirst(String str) {
         char firstChar = str.charAt(0);
-        if (firstChar >= StringPool.U_A && firstChar <= StringPool.U_Z) {
+        if (firstChar >= StrPool.U_A && firstChar <= StrPool.U_Z) {
             char[] arr = str.toCharArray();
-            arr[0] += (StringPool.L_A - StringPool.U_A);
+            arr[0] += (StrPool.L_A - StrPool.U_A);
             return new String(arr);
         }
         return str;
@@ -495,9 +504,9 @@ public class StringUtil extends org.apache.commons.lang3.StringUtils {
      */
     public static String upperFirst(String str) {
         char firstChar = str.charAt(0);
-        if (firstChar >= StringPool.L_A && firstChar <= StringPool.L_Z) {
+        if (firstChar >= StrPool.L_A && firstChar <= StrPool.L_Z) {
             char[] arr = str.toCharArray();
-            arr[0] -= (StringPool.L_A - StringPool.U_A);
+            arr[0] -= (StrPool.L_A - StrPool.U_A);
             return new String(arr);
         }
         return str;

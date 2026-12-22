@@ -118,7 +118,8 @@ public class AOPUtil {
         final JSONObject paraMap = new JSONObject();
         for (int i = 0; i < args.length; i++) {
             // 读取方法参数
-            MethodParameter methodParam = ClassUtil.getMethodParameter(method, i);
+            MethodParameter methodParam = ReflectUtil.getMethodParameter(method, i);
+
             // PathVariable 参数跳过
             PathVariable pathVariable = methodParam.getParameterAnnotation(PathVariable.class);
             if (pathVariable != null) {
