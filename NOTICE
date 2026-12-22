@@ -35,10 +35,6 @@ modifications are documented in docs/modifications.md.
   - Source: Spring Framework (https://github.com/spring-projects/spring-framework)
   - Copyright 2002-2024 the original author or authors
   - License: Apache License 2.0
-- RedisKeySerializer.java, ClassUtil.java, StringPool.java
-  - Source: SpringBlade / mica open-source projects (author: DreamLu)
-  - Copyright (c) 2018-2028, DreamLu 卢春梦
-  - License: GNU Lesser General Public License 3.0 (original notices retained)
 
 ### 2. Maven dependencies
 This project declares its third-party dependencies via Maven. Those dependencies
