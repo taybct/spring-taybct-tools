@@ -23,6 +23,7 @@ dependencyManagement {
 
         // Feign
         if (project.hasProperty('taybct-project.feign-httpclient.version')) dependency "io.github.openfeign:feign-httpclient:${findProperty('taybct-project.feign-httpclient.version')}"
+        if (project.hasProperty('taybct-project.feign-okhttp.version')) dependency "io.github.openfeign:feign-okhttp:${findProperty('taybct-project.feign-okhttp.version')}"
 
         // HttpClient 5
         if (project.hasProperty('taybct-project.httpclient5.version')) dependency "org.apache.httpcomponents.client5:httpclient5:${findProperty('taybct-project.httpclient5.version')}"
