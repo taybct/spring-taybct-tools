@@ -443,6 +443,8 @@
                     <includeTransitiveDependencies>true</includeTransitiveDependencies>
                     <!-- 排除同属本项目的内部模块 -->
                     <excludedGroups>io.github.taybct</excludedGroups>
+                    <!-- 读取 src/license/THIRD-PARTY.properties，补充上游 POM 缺失的许可证映射 -->
+                    <useMissingFile>true</useMissingFile>
                 </configuration>
             </plugin>
         </plugins>

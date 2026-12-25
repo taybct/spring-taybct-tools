@@ -40,6 +40,11 @@ modifications are documented in docs/modifications.md.
 This project declares its third-party dependencies via Maven. Those dependencies
 are not bundled into this source repository; the complete list of resolved
 dependencies with their exact versions and licenses is available in THIRD-PARTY.txt.
+Note: the upstream POM metadata for com.aliyun:aliyun-java-sdk-core, aliyun-java-sdk-kms
+and aliyun-java-sdk-ram declares an empty <licenses> element, so automated scanning
+cannot detect a license name. Their upstream repository
+(https://github.com/aliyun/aliyun-openapi-java-sdk) is licensed under the Apache
+License 2.0; the verified mapping is recorded in src/license/THIRD-PARTY.properties.
 Principal dependencies include, among others:
 
 #### Apache License 2.0
